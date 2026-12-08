@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Data lives in src/lib/store.ts (localStorage repos mirroring planned tables in docs/supabase-schema.sql); components use its hooks only, so a Lovable Cloud swap touches only that file. Why: user asked for localStorage now, Supabase later.
+- Admin login (/admin) is a client-side demo check against store settings; replace with real auth + roles when Cloud is enabled. Why: no backend yet.
+- Cart math is pure in src/lib/cart-math.ts with tests in src/test/cart-math.test.ts.
+- Shop chrome (header, footer, cart drawer, dialogs) renders in __root.tsx except on /admin.
