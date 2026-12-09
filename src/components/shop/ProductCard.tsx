@@ -15,7 +15,7 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-sm border border-border bg-card transition-colors hover:border-gold/50">
       <button onClick={() => ui.showProduct(p.id)} className="relative block aspect-square overflow-hidden bg-background" aria-label={`Детальніше про ${p.name}`}>
-        <img src={p.image} alt={`Флакон ${p.name}`} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        {p.image ? <img src={p.image} alt={`Флакон ${p.name}`} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <span className="grid size-full place-items-center text-xs uppercase tracking-[0.2em] text-muted-foreground">Фото незабаром</span>}
         {p.status !== "in_stock" && (
           <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[0.6rem] uppercase tracking-[0.2em] ${p.status === "new" ? "bg-primary text-primary-foreground" : "bg-background/80 text-muted-foreground"}`}>
             {STATUS_LABELS[p.status]}

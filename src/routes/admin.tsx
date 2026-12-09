@@ -245,9 +245,9 @@ function SettingsTab() {
     <Field label={label}>{area ? <textarea className={`${inputCls} h-24 py-2`} value={s[k]} onChange={(e) => setS({ ...s, [k]: e.target.value })} /> : <input type={type} className={inputCls} value={s[k]} onChange={(e) => setS({ ...s, [k]: e.target.value })} />}</Field>
   );
   return (
-    <form onSubmit={(e) => { e.preventDefault(); if (s.adminPassword.length < 6) return toast.error("Пароль має бути не коротше 6 символів"); settingsStore.set(s); toast.success("Налаштування збережено"); }} className="max-w-2xl space-y-4">
+    <form onSubmit={(e) => { e.preventDefault(); if (s.adminPassword.length < 6) { toast.error("Пароль має бути не коротше 6 символів"); return; } settingsStore.set(s); toast.success("Налаштування збережено"); }} className="max-w-2xl space-y-4">
       <h2 className="text-3xl">Налаштування магазину</h2>
-      <div className="grid gap-4 sm:grid-cols-2">{f("phone", "Телефон")}{f("city", "Місто")}{f("address", "Адреса / локація")}{f("hours", "Графік роботи")}</div>
+      <div className="grid gap-4 sm:grid-cols-2">{f("phone", "Телефон")}</div>
       {f("delivery", "Доставка", true)}
       {f("payment", "Умови оплати", true)}
       {f("requisites", "Реквізити для переказу", true)}

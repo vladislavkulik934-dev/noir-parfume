@@ -29,7 +29,7 @@ export function Header() {
         <Logo />
         <nav className="hidden items-center gap-10 md:flex">
           {NAV.map((n) => (
-            <Link key={n.label} to={n.to} hash={n.hash} className="text-xs uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-gold">
+            <Link key={n.label} to={n.to} {...(n.hash ? { hash: n.hash } : {})} className="text-xs uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-gold">
               {n.label}
             </Link>
           ))}
@@ -49,7 +49,7 @@ export function Header() {
       {open && (
         <nav className="border-t border-border bg-background px-5 pb-6 md:hidden">
           {NAV.map((n) => (
-            <Link key={n.label} to={n.to} hash={n.hash} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-serif text-2xl text-foreground">
+            <Link key={n.label} to={n.to} {...(n.hash ? { hash: n.hash } : {})} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-serif text-2xl text-foreground">
               {n.label}
             </Link>
           ))}

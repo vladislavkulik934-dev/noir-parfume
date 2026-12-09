@@ -39,7 +39,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border py-6 text-center text-xs tracking-widest text-muted-foreground">
-        © 2026 NOIR PARFUM · {s.city}
+        © 2026 NOIR PARFUME
       </div>
     </footer>
   );
