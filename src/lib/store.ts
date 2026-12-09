@@ -41,7 +41,7 @@ function useStore<T>(s: ReturnType<typeof createStore<T>>) {
   return useSyncExternalStore(s.subscribe, s.get, () => s.seed);
 }
 
-export const productsStore = createStore<Product[]>("noir.products.v2", SEED_PRODUCTS);
+export const productsStore = createStore<Product[]>("noir.products.v3", SEED_PRODUCTS);
 export const ordersStore = createStore<Order[]>("noir.orders.v1", []);
 export const settingsStore = createStore<StoreSettings>("noir.settings.v1", SEED_SETTINGS);
 export const cartStore = createStore<CartLine[]>("noir.cart.v1", []);
