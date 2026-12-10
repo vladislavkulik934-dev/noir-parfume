@@ -8,7 +8,7 @@ import { SEED_PRODUCTS, SEED_SETTINGS } from "./seed";
 import type { Order, Product, StoreSettings } from "./types";
 import { addLine, setQty, type CartLine } from "./cart-math";
 
-function createStore<T>(key: string, seed: T, persist = true) {
+function createStore<T>(key: string, seed: T, persist = true, migrate?: (v: T) => T) {
   let value: T = seed;
   let loaded = false;
   const listeners = new Set<() => void>();
@@ -19,6 +19,7 @@ function createStore<T>(key: string, seed: T, persist = true) {
     try {
       const raw = window.localStorage.getItem(key);
       if (raw) value = JSON.parse(raw) as T;
+      if (raw && migrate) value = migrate(value);
     } catch { /* ignore corrupt storage */ }
   };
   return {
@@ -41,7 +42,13 @@ function useStore<T>(s: ReturnType<typeof createStore<T>>) {
   return useSyncExternalStore(s.subscribe, s.get, () => s.seed);
 }
 
-export const productsStore = createStore<Product[]>("noir.products.v3", SEED_PRODUCTS);
+export const productsStore = createStore<Product[]>("noir.products.v3", SEED_PRODUCTS, true, (list) =>
+  // Fill in standard volumes for seeded products still saved with 0 ml.
+  list.map((p) => {
+    const seed = SEED_PRODUCTS.find((s) => s.id === p.id);
+    const ml = seed?.volumes[0]?.ml ?? 0;
+    return ml && p.volumes.length === 1 && p.volumes[0]!.ml === 0 ? { ...p, volumes: [{ ...p.volumes[0]!, ml }] } : p;
+  }));
 export const ordersStore = createStore<Order[]>("noir.orders.v1", []);
 export const settingsStore = createStore<StoreSettings>("noir.settings.v1", SEED_SETTINGS);
 export const cartStore = createStore<CartLine[]>("noir.cart.v1", []);

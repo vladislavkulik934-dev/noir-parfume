@@ -28,41 +28,41 @@ import i26 from "@/assets/products/jpg-le-male-blue.jpg.asset.json";
 import type { Category, Product, StoreSettings } from "./types";
 
 
-// 27 products from the owner's photos. Notes and volume are left for the owner to fill in.
-const p = (id: string, name: string, category: Category, price: number, image: string, i: number): Product => ({
-  id, name, brandRef: "", category, family: "", volumes: [{ ml: 0, price }],
+// 27 products from the owner's photos. Volumes are each model's standard bottle size; notes are left for the owner to fill in.
+const p = (id: string, name: string, category: Category, price: number, image: string, i: number, ml = 0): Product => ({
+  id, name, brandRef: "", category, family: "", volumes: [{ ml, price }],
   short: "", description: "", notes: { top: "", heart: "", base: "" }, image,
   status: "in_stock", createdAt: new Date(Date.UTC(2026, 11, 1, 0, 60 - i)).toISOString(),
 });
 
 export const SEED_PRODUCTS: Product[] = [
-  p("clinique-happy-for-men", "Clinique Happy for Men", "men", 800, i0.url, 0),
-  p("paco-rabanne-invictus", "Paco Rabanne Invictus", "men", 800, i1.url, 1),
-  p("victoria-s-secret-bombshell", "Victoria's Secret Bombshell", "women", 800, i2.url, 2),
-  p("lattafa-mallow-madness", "Lattafa Mallow Madness Give Me Love Gourmand", "women", 800, i3.url, 3),
-  p("lattafa-asad-zanzibar", "Lattafa Asad Zanzibar", "men", 800, i4.url, 4),
-  p("paco-rabanne-fame", "Paco Rabanne Fame", "women", 800, i5.url, 5),
-  p("black-afgano", "Black Afgano", "unisex", 1000, i6.url, 6),
-  p("stronger-with-you-freeze", "Emporio Armani Stronger With You Freeze", "men", 800, i7.url, 7),
-  p("very-sexy-night", "Very Sexy Night", "women", 800, i8.url, 8),
-  p("miss-dior", "Miss Dior", "women", 800, i9.url, 9),
-  p("bombshell-passion", "Victoria's Secret Bombshell Passion", "women", 800, i10.url, 10),
-  p("dg-the-one", "Dolce & Gabbana The One", "women", 800, i11.url, 11),
-  p("dg-q", "Dolce & Gabbana Q", "women", 800, i12.url, 12),
-  p("lattafa-yara", "Lattafa Yara", "women", 800, i13.url, 13),
-  p("moschino-toy-boy", "Moschino Toy Boy", "men", 800, i14.url, 14),
-  p("paco-rabanne-1-million", "Paco Rabanne 1 Million", "men", 800, i15.url, 15),
-  p("paco-rabanne-pure-xs", "Paco Rabanne Pure XS", "men", 800, i16.url, 16),
-  p("carolina-herrera-bad-boy", "Carolina Herrera Bad Boy", "men", 800, i17.url, 17),
-  p("carolina-herrera-good-girl", "Carolina Herrera Good Girl", "women", 800, i18.url, 18),
-  p("jpg-le-male-elixir", "Jean Paul Gaultier Le Male Elixir", "men", 1500, i19.url, 19),
-  p("jpg-scandal", "Jean Paul Gaultier Scandal", "men", 1000, i20.url, 20),
-  p("versace-man-eau-fraiche", "Versace Man Eau Fraiche", "men", 800, i21.url, 21),
-  p("invictus-victory-elixir", "Paco Rabanne Invictus Victory Elixir", "men", 800, i22.url, 22),
-  p("ysl-mon-paris", "Yves Saint Laurent Mon Paris (уточнити версію)", "women", 800, i23.url, 23),
-  p("miss-dior-blooming-bouquet", "Miss Dior Blooming Bouquet", "women", 800, i24.url, 24),
-  p("tiziana-terenzi-velorum", "Tiziana Terenzi Velorum", "unisex", 800, i25.url, 25),
-  p("jpg-le-male-blue", "Jean Paul Gaultier Le Male (уточнити версію)", "men", 800, i26.url, 26),
+  p("clinique-happy-for-men", "Clinique Happy for Men", "men", 800, i0.url, 0, 100),
+  p("paco-rabanne-invictus", "Paco Rabanne Invictus", "men", 800, i1.url, 1, 100),
+  p("victoria-s-secret-bombshell", "Victoria's Secret Bombshell", "women", 800, i2.url, 2, 100),
+  p("lattafa-mallow-madness", "Lattafa Mallow Madness Give Me Love Gourmand", "women", 800, i3.url, 3, 100),
+  p("lattafa-asad-zanzibar", "Lattafa Asad Zanzibar", "men", 800, i4.url, 4, 100),
+  p("paco-rabanne-fame", "Paco Rabanne Fame", "women", 800, i5.url, 5, 80),
+  p("black-afgano", "Black Afgano", "unisex", 1000, i6.url, 6, 100),
+  p("stronger-with-you-freeze", "Emporio Armani Stronger With You Freeze", "men", 800, i7.url, 7, 100),
+  p("very-sexy-night", "Very Sexy Night", "women", 800, i8.url, 8, 100),
+  p("miss-dior", "Miss Dior", "women", 800, i9.url, 9, 100),
+  p("bombshell-passion", "Victoria's Secret Bombshell Passion", "women", 800, i10.url, 10, 100),
+  p("dg-the-one", "Dolce & Gabbana The One", "women", 800, i11.url, 11, 75),
+  p("dg-q", "Dolce & Gabbana Q", "women", 800, i12.url, 12, 100),
+  p("lattafa-yara", "Lattafa Yara", "women", 800, i13.url, 13, 100),
+  p("moschino-toy-boy", "Moschino Toy Boy", "men", 800, i14.url, 14, 100),
+  p("paco-rabanne-1-million", "Paco Rabanne 1 Million", "men", 800, i15.url, 15, 100),
+  p("paco-rabanne-pure-xs", "Paco Rabanne Pure XS", "men", 800, i16.url, 16, 100),
+  p("carolina-herrera-bad-boy", "Carolina Herrera Bad Boy", "men", 800, i17.url, 17, 100),
+  p("carolina-herrera-good-girl", "Carolina Herrera Good Girl", "women", 800, i18.url, 18, 80),
+  p("jpg-le-male-elixir", "Jean Paul Gaultier Le Male Elixir", "men", 1500, i19.url, 19, 125),
+  p("jpg-scandal", "Jean Paul Gaultier Scandal", "men", 1000, i20.url, 20, 100),
+  p("versace-man-eau-fraiche", "Versace Man Eau Fraiche", "men", 800, i21.url, 21, 100),
+  p("invictus-victory-elixir", "Paco Rabanne Invictus Victory Elixir", "men", 800, i22.url, 22, 100),
+  p("ysl-mon-paris", "Yves Saint Laurent Mon Paris (уточнити версію)", "women", 800, i23.url, 23, 90),
+  p("miss-dior-blooming-bouquet", "Miss Dior Blooming Bouquet", "women", 800, i24.url, 24, 100),
+  p("tiziana-terenzi-velorum", "Tiziana Terenzi Velorum", "unisex", 800, i25.url, 25, 100),
+  p("jpg-le-male-blue", "Jean Paul Gaultier Le Male (уточнити версію)", "men", 800, i26.url, 26, 125),
 ];
 
 export const SEED_SETTINGS: StoreSettings = {
