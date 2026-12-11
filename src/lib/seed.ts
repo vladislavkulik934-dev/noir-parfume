@@ -28,7 +28,7 @@ import i26 from "@/assets/products/jpg-le-male-blue.jpg.asset.json";
 import type { Category, Product, StoreSettings } from "./types";
 
 
-// 27 products from the owner's photos. Volumes are each model's standard bottle size; notes are left for the owner to fill in.
+// 27 products from the owner's photos. Volumes were supplied by the owner; notes are left for the owner to fill in.
 const p = (id: string, name: string, category: Category, price: number, image: string, i: number, ml = 0): Product => ({
   id, name, brandRef: "", category, family: "", volumes: [{ ml, price }],
   short: "", description: "", notes: { top: "", heart: "", base: "" }, image,
@@ -39,10 +39,10 @@ export const SEED_PRODUCTS: Product[] = [
   p("clinique-happy-for-men", "Clinique Happy for Men", "men", 800, i0.url, 0, 100),
   p("paco-rabanne-invictus", "Paco Rabanne Invictus", "men", 800, i1.url, 1, 100),
   p("victoria-s-secret-bombshell", "Victoria's Secret Bombshell", "women", 800, i2.url, 2, 100),
-  p("lattafa-mallow-madness", "Lattafa Mallow Madness Give Me Love Gourmand", "women", 800, i3.url, 3, 100),
+  p("lattafa-mallow-madness", "Lattafa Mallow Madness Give Me Love Gourmand", "women", 800, i3.url, 3, 75),
   p("lattafa-asad-zanzibar", "Lattafa Asad Zanzibar", "men", 800, i4.url, 4, 100),
   p("paco-rabanne-fame", "Paco Rabanne Fame", "women", 800, i5.url, 5, 80),
-  p("black-afgano", "Black Afgano", "unisex", 1000, i6.url, 6, 100),
+  p("black-afgano", "Black Afgano", "unisex", 1000, i6.url, 6, 30),
   p("stronger-with-you-freeze", "Emporio Armani Stronger With You Freeze", "men", 800, i7.url, 7, 100),
   p("very-sexy-night", "Very Sexy Night", "women", 800, i8.url, 8, 100),
   p("miss-dior", "Miss Dior", "women", 800, i9.url, 9, 100),
@@ -64,6 +64,23 @@ export const SEED_PRODUCTS: Product[] = [
   p("tiziana-terenzi-velorum", "Tiziana Terenzi Velorum", "unisex", 800, i25.url, 25, 100),
   p("jpg-le-male-blue", "Jean Paul Gaultier Le Male (уточнити версію)", "men", 800, i26.url, 26, 125),
 ];
+
+const PREVIOUS_DEFAULT_VOLUMES: Record<string, number> = {
+  "lattafa-mallow-madness": 100,
+  "black-afgano": 100,
+};
+
+// Update seeded volumes already saved in the browser without replacing custom admin values.
+export function migrateSeedVolumes(list: Product[]): Product[] {
+  return list.map((product) => {
+    const seed = SEED_PRODUCTS.find((item) => item.id === product.id);
+    const ml = seed?.volumes[0]?.ml ?? 0;
+    const current = product.volumes[0]?.ml;
+    const previousDefault = PREVIOUS_DEFAULT_VOLUMES[product.id];
+    const canMigrate = product.volumes.length === 1 && (current === 0 || current === previousDefault);
+    return ml && canMigrate ? { ...product, volumes: [{ ...product.volumes[0]!, ml }] } : product;
+  });
+}
 
 export const SEED_SETTINGS: StoreSettings = {
   phone: "+380 99 076 91 02",
