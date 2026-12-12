@@ -34,3 +34,4 @@ use the editor.
 - Admin login (/admin) is a client-side demo check against store settings; replace with real auth + roles when Cloud is enabled. Why: no backend yet.
 - Cart math is pure in src/lib/cart-math.ts with tests in src/test/cart-math.test.ts.
 - Shop chrome (header, footer, cart drawer, dialogs) renders in __root.tsx except on /admin.
+- Order notifications go to Telegram via src/lib/telegram.functions.ts (connector gateway, chat from TELEGRAM_CHAT_ID secret), called from createOrder in store.ts. Why: owner wants orders in their bot; token never in client code.

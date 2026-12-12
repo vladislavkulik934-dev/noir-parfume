@@ -7,6 +7,7 @@ import { useSyncExternalStore } from "react";
 import { migrateSeedVolumes, SEED_PRODUCTS, SEED_SETTINGS } from "./seed";
 import type { Order, Product, StoreSettings } from "./types";
 import { addLine, setQty, type CartLine } from "./cart-math";
+import { notifyOrderTelegram } from "./telegram.functions";
 
 function createStore<T>(key: string, seed: T, persist = true, migrate?: (v: T) => T) {
   let value: T = seed;
@@ -82,6 +83,12 @@ export function createOrder(o: Omit<Order, "id" | "number" | "createdAt" | "stat
     status: "new",
   };
   ordersStore.set((list) => [order, ...list]);
+  // Notify the owner's Telegram bot; failures are logged server-side and never block the order.
+  void notifyOrderTelegram({ data: {
+    number: order.number, type: order.type, name: order.name, phone: order.phone,
+    city: order.city, branch: order.branch, payment: order.payment, comment: order.comment, wish: order.wish,
+    items: order.items?.map((i) => ({ name: i.name, ml: i.ml, price: i.price, qty: i.qty })), total: order.total,
+  } }).catch((e) => console.error("Telegram notify failed", e));
   return order;
 }
 
