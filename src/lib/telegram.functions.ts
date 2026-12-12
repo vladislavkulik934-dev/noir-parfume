@@ -35,7 +35,7 @@ export const notifyOrderTelegram = createServerFn({ method: "POST" })
       `Ім'я: ${esc(data.name)}`,
       `Телефон: ${esc(data.phone)}`,
     ];
-    if (data.city) lines.push(`Місто: ${esc(data.city)}`);
+    if (data.city) lines.push(`Місто / село: ${esc(data.city)}`);
     if (data.branch) lines.push(`Відділення НП: ${esc(data.branch)}`);
     if (data.payment) lines.push(`Оплата: ${data.payment === "cod" ? "при отриманні" : "переказ за реквізитами"}`);
     if (data.items?.length) {

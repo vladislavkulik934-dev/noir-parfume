@@ -105,7 +105,7 @@ export function CartDrawer() {
             <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
               <Field label="Ім'я та прізвище" error={errors["name"]}><input className={inputCls} value={form.name} onChange={upd("name")} autoComplete="name" /></Field>
               <Field label="Номер телефону" error={errors["phone"]}><input className={inputCls} value={form.phone} onChange={upd("phone")} type="tel" placeholder="+380" autoComplete="tel" /></Field>
-              <Field label="Місто" error={errors["city"]}><input className={inputCls} value={form.city} onChange={upd("city")} /></Field>
+              <Field label="Місто / село" error={errors["city"]}><input className={inputCls} value={form.city} onChange={upd("city")} /></Field>
               <Field label="Відділення / поштомат Нової пошти" error={errors["branch"]}><input className={inputCls} value={form.branch} onChange={upd("branch")} placeholder="Відділення №12" /></Field>
               <fieldset>
                 <legend className="mb-2 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">Спосіб оплати</legend>
