@@ -4,7 +4,7 @@
  * the read/write functions for Supabase calls keeps every component unchanged.
  */
 import { useSyncExternalStore } from "react";
-import { migrateSeedVolumes, SEED_PRODUCTS, SEED_SETTINGS } from "./seed";
+import { migrateSeedImages, migrateSeedVolumes, SEED_PRODUCTS, SEED_SETTINGS } from "./seed";
 import type { Order, Product, StoreSettings } from "./types";
 import { addLine, setQty, type CartLine } from "./cart-math";
 import { notifyOrderTelegram } from "./telegram.functions";
@@ -43,7 +43,7 @@ function useStore<T>(s: ReturnType<typeof createStore<T>>) {
   return useSyncExternalStore(s.subscribe, s.get, () => s.seed);
 }
 
-export const productsStore = createStore<Product[]>("noir.products.v3", SEED_PRODUCTS, true, migrateSeedVolumes);
+export const productsStore = createStore<Product[]>("noir.products.v3", SEED_PRODUCTS, true, (list) => migrateSeedImages(migrateSeedVolumes(list)));
 export const ordersStore = createStore<Order[]>("noir.orders.v1", []);
 export const settingsStore = createStore<StoreSettings>("noir.settings.v1", SEED_SETTINGS);
 export const cartStore = createStore<CartLine[]>("noir.cart.v1", []);

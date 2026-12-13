@@ -70,6 +70,46 @@ const PREVIOUS_DEFAULT_VOLUMES: Record<string, number> = {
   "black-afgano": 100,
 };
 
+const PREVIOUS_SEED_IMAGES: Record<string, string> = {
+  "clinique-happy-for-men": i0.url,
+  "paco-rabanne-invictus": i1.url,
+  "victoria-s-secret-bombshell": i2.url,
+  "lattafa-mallow-madness": i3.url,
+  "lattafa-asad-zanzibar": i4.url,
+  "paco-rabanne-fame": i5.url,
+  "black-afgano": i6.url,
+  "stronger-with-you-freeze": i7.url,
+  "very-sexy-night": i8.url,
+  "miss-dior": i9.url,
+  "bombshell-passion": i10.url,
+  "dg-the-one": i11.url,
+  "dg-q": i12.url,
+  "lattafa-yara": i13.url,
+  "moschino-toy-boy": i14.url,
+  "paco-rabanne-1-million": i15.url,
+  "paco-rabanne-pure-xs": i16.url,
+  "carolina-herrera-bad-boy": i17.url,
+  "carolina-herrera-good-girl": i18.url,
+  "jpg-le-male-elixir": i19.url,
+  "jpg-scandal": i20.url,
+  "versace-man-eau-fraiche": i21.url,
+  "invictus-victory-elixir": i22.url,
+  "ysl-mon-paris": i23.url,
+  "miss-dior-blooming-bouquet": i24.url,
+  "tiziana-terenzi-velorum": i25.url,
+  "jpg-le-male-blue": i26.url,
+};
+
+// Replace only the original seeded photos; custom images uploaded in admin stay untouched.
+export function migrateSeedImages(list: Product[]): Product[] {
+  return list.map((product) => {
+    const seed = SEED_PRODUCTS.find((item) => item.id === product.id);
+    return seed && product.image === PREVIOUS_SEED_IMAGES[product.id]
+      ? { ...product, image: seed.image }
+      : product;
+  });
+}
+
 // Update seeded volumes already saved in the browser without replacing custom admin values.
 export function migrateSeedVolumes(list: Product[]): Product[] {
   return list.map((product) => {
